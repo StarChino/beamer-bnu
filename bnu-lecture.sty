@@ -1,0 +1,41 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{bnu-lecture}[2026/12/04 Lecture environments for Beamer]
+\RequirePackage{algpseudocode}
+
+\DeclareOption{chinese}{%
+  \languagepath{Chinese,\languagename,English}%
+  \deftranslation[to=Chinese]{Theorem}{定理}%
+  \deftranslation[to=Chinese]{Lemma}{引理}%
+  \deftranslation[to=Chinese]{Corollary}{推论}%
+  \deftranslation[to=Chinese]{Proposition}{命题}%
+  \deftranslation[to=Chinese]{Definition}{定义}%
+  \deftranslation[to=Chinese]{Definitions}{定义}%
+  \deftranslation[to=Chinese]{Example}{例}%
+  \deftranslation[to=Chinese]{Examples}{例}%
+  \deftranslation[to=Chinese]{Remark}{注}%
+  \deftranslation[to=Chinese]{Proof}{证明}%
+  \deftranslation[to=Chinese]{Algorithm}{算法}%
+  \renewcommand{\proofname}{\translate{Proof}}%
+}
+\ProcessOptions\relax
+
+\setbeamertemplate{theorems}[numbered]
+
+\theoremstyle{plain}
+\@ifundefined{proposition}{\newtheorem{proposition}[theorem]{\translate{Proposition}}}{}
+\theoremstyle{remark}
+\@ifundefined{remark}{\newtheorem*{remark}{\translate{Remark}}}{}
+
+% 算法单独编号，直接在帧内排版，伪代码每行显示行号。
+\theoremstyle{definition}
+\newtheorem{bnu@algorithm}{\translate{Algorithm}}
+\NewDocumentEnvironment{bnualgorithm}{O{} o}{%
+  \begin{bnu@algorithm}[#1]%
+  % algorithmic 环境内的 \label 用于标记行号。
+  \IfValueT{#2}{\label{#2}}%
+  \begin{algorithmic}[1]%
+}{%
+  \end{algorithmic}%
+  \end{bnu@algorithm}%
+}
+\theoremstyle{plain}

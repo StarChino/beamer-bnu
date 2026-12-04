@@ -1,0 +1,173 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{BNU}[2026/12/04 Beijing Normal University Beamer theme]
+\RequirePackage{etoolbox}
+\RequirePackage{tikz}
+
+\providecommand{\BNUName}{北京师范大学}
+\providecommand{\BNUEnglishName}{Beijing Normal University}
+\providecommand{\BNUShortName}{BNU}
+\providecommand{\BNUWordmark}{figures/bnu-emblem-and-names.pdf}
+
+\newif\ifbnu@wordmark
+\newif\ifbnu@sectionpage
+\bnu@wordmarktrue
+\bnu@sectionpagetrue
+\DeclareOptionBeamer{nologo}{\bnu@wordmarkfalse}
+\DeclareOptionBeamer{nosectionpage}{\bnu@sectionpagefalse}
+\ProcessOptionsBeamer
+
+% 主题结构改编自 Yiran Rex Ma（马义然）的 MIT 许可 Beamer 模板。
+% 师大蓝色值见《北京师范大学章程》（2024 年修订稿）第八十五条。
+\definecolor{bnu}{cmyk}{1,.7,0,0}
+\definecolor{bnu_light}{cmyk}{1,.3,0,0}
+\colorlet{bnu_blue}{bnu!86!black}
+\definecolor{bnu_orange}{cmyk}{0,.55,1,.12}
+\definecolor{pantone_gold}{RGB}{135,103,79}
+
+\mode<presentation>
+
+\useoutertheme[subsection=false]{smoothbars}
+\newcommand{\frameofframes}{/}
+\newcommand{\setframeofframes}[1]{\renewcommand{\frameofframes}{#1}}
+\setbeamertemplate{footline}
+  {%
+    \begin{beamercolorbox}[colsep=1.5pt]{upper separation line foot}
+    \end{beamercolorbox}
+    \begin{beamercolorbox}[ht=2.5ex,dp=1ex,%
+      leftskip=.3cm,rightskip=.3cm plus1fil]{author in head/foot}%
+      {\usebeamerfont{author in head/foot}\insertshortauthor}%
+      \hfill%
+      {\usebeamerfont{title in head/foot}\insertshorttitle}%
+      \hfill%
+      {\usebeamerfont{frame number}\usebeamercolor[fg]{frame number}\insertframenumber~\frameofframes~\inserttotalframenumber}
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[colsep=1.5pt]{lower separation line foot}
+    \end{beamercolorbox}
+  }
+\useinnertheme{circles}
+
+% 保留 smoothbars 的导航布局，使用固定高度纯色顶栏。
+% 按标题字体的首行高度对齐校标，避免测量含换行或叠加命令的标题。
+\newlength{\bnu@headheight}
+\newsavebox{\bnu@logobox}
+\setlength{\bnu@headheight}{11.6pt}
+
+\AtBeginDocument{%
+  \ifbnu@wordmark
+    \IfFileExists{\BNUWordmark}{}{%
+      \PackageWarningNoLine{BNU}{Wordmark '\BNUWordmark' not found. Continuing without it}%
+      \bnu@wordmarkfalse
+    }%
+  \fi
+}
+\titlegraphic{%
+  \ifbnu@wordmark
+    \includegraphics[width=.36\paperwidth,height=.12\paperheight,keepaspectratio]{\BNUWordmark}%
+  \fi
+}
+
+\setbeamercolor{section in head/foot}{bg=bnu,fg=white}
+\setbeamertemplate{section in head/foot shaded}[default][78]
+\setbeamertemplate{mini frame in other section}[default][65]
+\setbeamertemplate{headline}
+{%
+  \begin{beamercolorbox}[wd=\paperwidth,colsep=0pt,ht=\bnu@headheight,dp=0ex,vmode]{section in head/foot}%
+    \vbox to \bnu@headheight{%
+      {\vskip0.52pt}%
+      \insertnavigation{\paperwidth}%
+      \vss}%
+  \end{beamercolorbox}%
+}
+\setbeamertemplate{frametitle}
+{%
+  \nointerlineskip
+  \usebeamerfont*{frametitle}%
+  \sbox{\bnu@logobox}{%
+    \ifbnu@wordmark
+      \includegraphics[height=\ht\strutbox,width=.26\paperwidth,keepaspectratio]{\BNUWordmark}%
+    \fi
+  }%
+  \begin{beamercolorbox}[wd=\paperwidth,sep=0.3cm,%
+    rightskip=\dimexpr\wd\bnu@logobox+0.3cm\relax]{frametitle}%
+    \strut\insertframetitle
+    \ifx\insertframesubtitle\@empty\else
+      \par{\usebeamerfont*{framesubtitle}\usebeamercolor[fg]{framesubtitle}\strut\insertframesubtitle}%
+    \fi
+  \end{beamercolorbox}%
+  \ifbnu@wordmark
+    \nointerlineskip
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[anchor=north east,inner sep=0pt]
+        at ([yshift=\dimexpr-\bnu@headheight-0.3cm\relax,xshift=-0.3cm]current page.north east)
+        {\usebox{\bnu@logobox}};
+    \end{tikzpicture}%
+  \fi
+}
+% 三线表（booktabs）主题：头尾粗线 1.2pt，中间线 0.5pt，与正文形成明显层次；
+% 表头建议用 \textbf 加粗（默认即黑色，不继承任何主题色）。
+% 延迟到导言区末尾，以兼容在主题之前或之后加载 booktabs。
+\AtEndPreamble{\@ifpackageloaded{booktabs}{%
+  \setlength{\heavyrulewidth}{1.2pt}%
+  \setlength{\lightrulewidth}{0.5pt}%
+}{}}
+\setbeamercolor{footline}{bg=bnu}
+\setbeamercolor{frametitle}{bg=white,fg=bnu}
+\setbeamercolor{title}{bg=bnu}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{footline}{series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{caption}[numbered]
+
+\beamertemplateshadingbackground{white!5}{white}
+
+\setbeamercolor{palette primary}{use=structure,fg=white,bg=structure.fg}
+\setbeamercolor{palette secondary}{use=structure,fg=white,bg=structure.fg!95!black}%{use=structure,fg=white,bg=structure.fg!90!black}
+\setbeamercolor{palette tertiary}{use=structure,fg=white,bg=structure.fg!90!black}
+\setbeamercolor{palette quaternary}{fg=white,bg=structure.fg!85!black}
+\setbeamercolor{titlelike}{parent=palette primary}
+
+\setbeamercolor{block title}{bg=bnu_blue,fg=white}
+\setbeamercolor{block body}{bg=bnu_blue!10}
+% 定理/引理等 box 的标题字号：beamer 默认 normalsize 偏大，与正文比例失衡，
+% 收敛到 \small（保留默认加粗）
+\setbeamerfont{block title}{size=\small}
+\setbeamerfont{block title alerted}{size=\small}
+\setbeamerfont{block title example}{size=\small}
+
+% 在定理环境内设置颜色，让外部的普通块保留自己的配色。
+\newcommand{\bnu@statementcolors}{%
+  \setbeamercolor{block title}{bg=bnu_orange,fg=white}%
+  \setbeamercolor{block body}{bg=bnu_orange!10}%
+}
+\AtBeginEnvironment{theorem}{\bnu@statementcolors}
+\AtBeginEnvironment{lemma}{\bnu@statementcolors}
+\AtBeginEnvironment{corollary}{\bnu@statementcolors}
+\AtBeginEnvironment{proposition}{\bnu@statementcolors}
+
+\setbeamercolor*{block title example}{use={normal text,example text},bg=white!70!pantone_gold,fg=bnu}
+\setbeamercolor{fine separation line}{}
+\setbeamercolor{item projected}{fg=white}
+\setbeamercolor{palette sidebar primary}{use=normal text,fg=normal text.fg}
+\setbeamercolor{palette sidebar quaternary}{use=structure,fg=structure.fg}
+\setbeamercolor{palette sidebar secondary}{use=structure,fg=structure.fg}
+\setbeamercolor{palette sidebar tertiary}{use=normal text,fg=normal text.fg}
+\setbeamercolor{section in sidebar}{fg=brown}
+\setbeamercolor{section in sidebar shaded}{fg=grey}
+\setbeamercolor{separation line}{}
+\setbeamercolor{sidebar}{parent=palette primary}
+\setbeamercolor{structure}{fg=bnu}
+\setbeamercolor{subsection in sidebar}{fg=brown}
+\setbeamercolor{subsection in sidebar shaded}{fg=grey}
+\ifbnu@sectionpage
+  \AtBeginSection[]{%
+    \begin{frame}
+      \tableofcontents[sectionstyle=show/shaded,subsectionstyle=hide,subsubsectionstyle=hide]
+    \end{frame}
+  }
+\fi
+\setbeamercolor{postgreen}{fg=black,bg=example text.fg!75!black!10!bg}
+\setbeamercolor{postred}{fg=black,bg=white!70!pantone_gold}
+\setbeamercolor{postblue}{fg=black,bg=bnu_light!12}
+
+\mode<all>

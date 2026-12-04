@@ -1,0 +1,41 @@
+% !TeX program = xelatex
+\documentclass[11pt,aspectratio=169,envcountsect]{beamer}
+
+\usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
+\usefonttheme{serif}
+\IfFontExistsTF{XCharter}{\setmainfont{XCharter}}{}
+\usetheme[nosectionpage]{BNU}
+\usepackage[chinese]{bnu-lecture}
+
+% 方括号里的短标题和简称用于页脚。
+\title[汇报标题]{汇报标题}
+\subtitle{课程汇报}
+\author[汇报人]{汇报人}
+\institute{\BNUName}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \titlepage
+\end{frame}
+
+\section{研究问题}
+
+\begin{frame}{研究问题}
+  \begin{itemize}
+    \item 要解决什么问题？
+    \item 已知哪些条件？
+    \item 用什么指标判断结果？
+  \end{itemize}
+\end{frame}
+
+\section{结果}
+
+\begin{frame}{结果与讨论}
+  \begin{block}{主要结论}
+    在这里用一句话写出结论，再说明它成立的条件。
+  \end{block}
+\end{frame}
+
+\end{document}
