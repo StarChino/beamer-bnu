@@ -58,7 +58,7 @@
 
   \begin{theorem}[误差上界]
     \label{thm:trapezoid-error}
-    若 $f\in C^2([a,b])$，则
+    若 $f\in C^2([a,b])$，则有以下误差上界~\cite{dlmf-quadrature}。
     \[
       \left|T_h-\int_a^b f(x)\,\mathrm{d}x\right|
       \le \frac{b-a}{12}h^2\max_{x\in[a,b]}|f''(x)|.
@@ -105,6 +105,12 @@
   \begin{proof}
     凸函数在每个子区间上的图像位于连接两端点的弦下方。逐区间积分，再将不等式相加，即得结论。
   \end{proof}
+\end{frame}
+
+\section*{参考文献}
+\begin{frame}[allowframebreaks]{参考文献}
+  \bibliographystyle{unsrt}
+  \bibliography{ref}
 \end{frame}
 
 \end{document}
