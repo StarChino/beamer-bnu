@@ -6,8 +6,9 @@
 \IfFontExistsTF{XCharter}{\setmainfont{XCharter}}{}
 \usetheme[nosectionpage]{BNU}
 \usepackage[chinese]{bnu-lecture}
+\usepackage{booktabs}
 
-% 方括号里的短标题和简称用于页脚。
+% 从这里修改封面信息。方括号里的短标题和简称用于页脚。
 \title[汇报标题]{汇报标题}
 \subtitle{课程汇报}
 \author[汇报人]{汇报人}
@@ -20,6 +21,7 @@
   \titlepage
 \end{frame}
 
+% 每个 frame 对应一张幻灯片。需要更多页时，复制相应的 frame。
 \section{研究问题}
 
 \begin{frame}{研究问题}
@@ -37,6 +39,42 @@
   \begin{block}{主要结论}
     在这里用一句话写出结论，再说明它成立的条件。
   \end{block}
+\end{frame}
+
+\section{常用格式}
+
+\begin{frame}{插入图片}
+  \begin{figure}
+    \centering
+    % 换图时修改 figures/ 后的文件名。用 width 调节图片宽度。
+    \includegraphics[width=0.45\linewidth]{figures/bnu-emblem-and-names.pdf}
+    \caption{北京师范大学校徽与校名组合}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{插入三线表}
+  \begin{table}
+    \centering
+    % ccc 表示三列居中。用 & 分隔单元格，用 \\ 换行。
+    \begin{tabular}{ccc}
+      \toprule
+      \textbf{子区间数} & \textbf{近似值} & \textbf{绝对误差} \\
+      \midrule
+      2 & $3/8$ & $1/24$ \\
+      4 & $11/32$ & $1/96$ \\
+      8 & $43/128$ & $1/384$ \\
+      \bottomrule
+    \end{tabular}
+    \caption{复合梯形法近似计算 $\int_0^1 x^2\,\mathrm{d}x$}
+  \end{table}
+\end{frame}
+
+\begin{frame}{插入公式}
+  % 行内公式用 $...$。需要单独一行时，用 \[ ... \]。
+  设 $T_h$ 为步长 $h$ 下的数值积分结果，其绝对误差为
+  \[
+    E_h = \left|T_h - \int_0^1 x^2\,\mathrm{d}x\right|.
+  \]
 \end{frame}
 
 \section*{参考文献}

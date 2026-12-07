@@ -2,19 +2,33 @@
 
 改编自 Yiran Rex Ma（马义然）的北京大学风格 Beamer 模板 `minimalist-pku-beamer-2026`。适合中英文课程汇报和学术报告，默认使用 16:9 宽屏，包含师大蓝、章节导航、校徽组合和页码。 [上游模板固定版本](https://github.com/rexera/minimalist-pku-beamer-2026/tree/0d8daf5e9ff3022bb7933e4d07ce9205532749d7)
 
-## 相比原模板的改动
+## 从哪里开始写
 
-- 把北大红和北大标识换成师大蓝和北师大矢量校标。沿用原模板的页眉导航和页脚，调整帧标题右侧校标的尺寸和留白。
-- 中文默认使用 TeX Live 自带的 Fandol，西文优先使用 XCharter，便于在不同系统上编译。
-- 增加标准的 `\usetheme{BNU}` 加载方式和控制分节目录、校徽显示的选项，已有稿件仍可使用 `\usepackage{BNU}`。
-- 提供精简起步文件和完整示例。可选的中英文讲义宏包统一数学环境编号，并提供带行号的算法块。
-- 文献沿用 BibTeX，把原来的 `natbib` 和 `apalike` 换成 `\cite` 和 `unsrt`，按引用顺序编号。新增 `.latexmkrc`，一条命令就能编译并把产物放到 `build/`。
+1. **打开 [main.tex](main.tex)。** 下载解压或克隆后，在编辑器中打开包含这个文件的整个项目文件夹。在 Overleaf 中，从左侧文件列表打开项目根目录的 `main.tex`。
+2. **先改封面，再改正文。** 文件开头的 `\title`、`\subtitle`、`\author`、`\institute` 和 `\date` 分别填写标题、副标题、姓名、单位和日期。从 `\begin{document}` 往下编辑正文。普通的一页从 `\begin{frame}{页标题}` 开始，到 `\end{frame}` 结束。需要新的一页时，可以复制一整段，再替换页标题和内容。
+3. **复制你需要的示例页。** 列表用 `\item` 添加条目，独立成行的公式写在 `\[` 和 `\]` 之间。
+   - 插图示例使用现成的 `figures/bnu-emblem-and-names.pdf`。换图时，把自己的图片放在 `figures/`，替换 `\includegraphics` 里的文件路径，用 `width` 调整图的宽度，用 `\caption` 修改图注。
+   - 改三线表时，用 `\caption` 修改表题，用 `&` 分开同一行的单元格，用 `\\` 结束一行。增减列时，也要调整 `tabular` 的列格式。
+
+文献条目写在 [ref.bib](ref.bib)，在幻灯片里用 `\cite{文献键}` 引用。更多写法可以看 [examples/showcase.tex](examples/showcase.tex)，其中有定义、定理、证明、伪代码和三线表。从项目根目录运行 `latexmk examples/showcase.tex` 可生成 `build/showcase.pdf`。
 
 ## 下载和使用
 
-### 在本地编译
+### 在 Overleaf 编译
 
-用 Git 下载模板，再用 TeX Live 编译。在终端运行以下命令。已经下载 ZIP 的话，解压后进入包含 `main.tex` 的目录，运行最后一行即可。
+1. 在 GitHub 仓库页面点击 **Code → Download ZIP**。 [GitHub 仓库](https://github.com/StarChino/beamer-bnu)
+2. 在 Overleaf 的项目列表点击 **New Project → Existing project (.zip)**（部分界面显示 **Upload Project**），上传下载的 ZIP。确认 `main.tex`、`ref.bib` 和 `figures/` 都位于项目根目录。 [Overleaf 上传说明](https://docs.overleaf.com/managing-projects-and-files/uploading-a-project)
+3. 打开 **Settings** 中的 **Compiler**，把编译器设为 **XeLaTeX**，把 **Main document** 设为 `main.tex`。打开 `main.tex`，点击 **Recompile** 预览。正式使用时可直接在网页中编辑幻灯片和文献，然后重新编译。 [编译器设置](https://docs.overleaf.com/getting-started/recompiling-your-project/selecting-a-tex-live-version-and-latex-compiler) · [主文档设置](https://docs.overleaf.com/getting-started/recompiling-your-project/the-main-document)
+
+### 在本地编译（下载 ZIP）
+
+1. 在 GitHub 仓库页面点击 **Code → Download ZIP**，然后解压。 [GitHub 仓库](https://github.com/StarChino/beamer-bnu)
+2. 用编辑器打开解压后包含 `main.tex` 的文件夹，开始编辑。
+3. 安装 TeX Live 后，在终端进入同一个文件夹，运行 `latexmk main.tex`。打开 `build/main.pdf` 查看结果。
+
+### 在本地编译（使用 Git）
+
+安装 Git 和 TeX Live 后，在终端运行以下命令。
 
 ```sh
 git clone https://github.com/StarChino/beamer-bnu.git
@@ -22,26 +36,11 @@ cd beamer-bnu
 latexmk main.tex
 ```
 
-打开 `build/main.pdf` 查看效果。正式使用时，修改 [main.tex](main.tex) 的 `\title`、`\author`、`\institute`、`\date`、各节标题和 `frame` 内容。把图片放在 `figures/`，在 [ref.bib](ref.bib) 中管理文献，改完后再编译一遍。[完整示例](examples/showcase.tex) 展示公式、定义、定理、证明、伪代码和三线表，从项目根目录运行 `latexmk examples/showcase.tex` 生成 `build/showcase.pdf`。
+用编辑器打开克隆得到的 `beamer-bnu` 文件夹。修改 `main.tex` 后重新运行 `latexmk main.tex`，在 `build/main.pdf` 中查看结果。
 
 每次新建汇报时，可以重新克隆模板，为新目录另取名字，例如 `git clone https://github.com/StarChino/beamer-bnu.git my-talk`。已有本地模板仓库时，也可以把命令里的 URL 换成该仓库的本地路径。
 
-本地使用 XeLaTeX，需要 Beamer、CTeX、Fandol、PGF/TikZ 和 algorithmicx，完整示例还用到 booktabs。示例优先使用可用的 XCharter 西文字体。项目的 `.latexmkrc` 会设置 XeLaTeX 和 `build/` 输出目录，`latexmk` 会按需运行 BibTeX 和重复编译。手动编译则在项目根目录依次运行以下命令，生成 `main.pdf`。
-
-```sh
-xelatex main.tex
-bibtex main
-xelatex main.tex
-xelatex main.tex
-```
-
-### 在 Overleaf 编译
-
-1. 在 GitHub 仓库页面点击 **Code → Download ZIP**。 [GitHub 仓库](https://github.com/StarChino/beamer-bnu) · [下载说明](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)
-2. 在 Overleaf 的项目列表点击 **New Project → Existing project (.zip)**（部分界面显示 **Upload Project**），上传下载的 ZIP。确认 `main.tex`、`ref.bib` 和 `figures/` 都位于项目根目录。 [Overleaf 上传说明](https://docs.overleaf.com/managing-projects-and-files/uploading-a-project)
-3. 打开 **Settings** 中的 **Compiler**，把编译器设为 **XeLaTeX**，把 **Main document** 设为 `main.tex`。打开 `main.tex`，点击 **Recompile** 预览。正式使用时可直接在网页中编辑幻灯片和文献，然后重新编译。 [编译器设置](https://docs.overleaf.com/getting-started/recompiling-your-project/selecting-a-tex-live-version-and-latex-compiler) · [主文档设置](https://docs.overleaf.com/getting-started/recompiling-your-project/the-main-document)
-
-要上传本地已提交的版本，在项目目录运行 `git archive --format=zip -o ../beamer-bnu.zip HEAD`，再上传生成的 ZIP。也可以手动压缩模板源文件，将 `main.tex`、`ref.bib`、三个 `.sty` 文件和 `figures/` 保留在 ZIP 的顶层。
+本地使用 XeLaTeX，需要 Beamer、CTeX、Fandol、PGF/TikZ、algorithmicx 和 booktabs。示例优先使用可用的 XCharter 西文字体。通过 ZIP 或 Git 下载后，项目的 `.latexmkrc` 都会设置 XeLaTeX 和 `build/` 输出目录，`latexmk` 会按需运行 BibTeX 和重复编译。
 
 ### 交给 AI 协助制作
 
@@ -61,12 +60,6 @@ xelatex main.tex
 
 - 在**出版社或期刊网站**打开论文详情页，找 **Cite**、**Export citation** 或 **Download citation**，选择 **BibTeX**，下载 `.bib` 文件或复制网页上的条目。
 - 在 **Google Scholar** 按标题搜索，点对应结果下面的 **引用（Cite）**，选择 **BibTeX**。 [Google Scholar 帮助](https://scholar.google.com/intl/en/scholar/help.html#export)
-- 在 **Zotero** 选中文献，右键点 **导出条目（Export Items）**，选择 **BibTeX** 并保存 `.bib` 文件。 [Zotero 导出说明](https://www.zotero.org/support/kb/exporting) · [格式说明](https://www.zotero.org/support/dev/data_formats#bibtex)
-- 已有 **DOI** 时，可在 Windows PowerShell 中运行下方命令。把示例 DOI 换成你的文献 DOI。也可以通过 DOI 打开出版社页面，从界面上导出。 [Crossref DOI 查询说明](https://www.crossref.org/documentation/retrieve-metadata/content-negotiation/)
-
-```powershell
-curl.exe -L -H 'Accept: application/x-bibtex' 'https://doi.org/10.1126/science.1157784'
-```
 
 ### 写进幻灯片
 
@@ -95,4 +88,12 @@ curl.exe -L -H 'Accept: application/x-bibtex' 'https://doi.org/10.1126/science.1
 
 模板源代码和文档沿用上游 MIT 许可证。 [LICENSE](LICENSE)
 
-随附的校徽与中英文校名组合取自北京师范大学党委宣传部《视觉形象识别系统（2008 年版）》的“标准组合（左右）”，从官方 EPS 转为矢量 PDF。使用该图请参考学校视觉识别规范。师大蓝采用《北京师范大学章程》（2024 年修订稿）第八十五条所列色值。 [视觉识别资料](https://xcb.bnu.edu.cn/fwzn/xzzx/) · [学校章程](https://zwb.bnu.edu.cn/gzzd/xxgz/1412cb80af0947f98f6595c3c28d0ab4.htm)
+随附的校徽与中英文校名组合取自北京师范大学党委宣传部《视觉形象识别系统（2008 年版）》的“标准组合（左右）”。师大蓝采用《北京师范大学章程》（2024 年修订稿）第八十五条所列色值。 [视觉识别资料](https://xcb.bnu.edu.cn/fwzn/xzzx/) · [学校章程](https://zwb.bnu.edu.cn/gzzd/xxgz/1412cb80af0947f98f6595c3c28d0ab4.htm)
+
+## 相比原模板的改动
+
+- 把北大红和北大标识换成师大蓝和北师大矢量校标。沿用原模板的页眉导航和页脚，调整帧标题右侧校标的尺寸和留白。
+- 中文默认使用 TeX Live 自带的 Fandol，西文优先使用 XCharter，便于在不同系统上编译。
+- 增加标准的 `\usetheme{BNU}` 加载方式和控制分节目录、校徽显示的选项，已有稿件仍可使用 `\usepackage{BNU}`。
+- 提供精简起步文件和完整示例。可选的中英文讲义宏包统一数学环境编号，并提供带行号的算法块。
+- 文献沿用 BibTeX，把原来的 `natbib` 和 `apalike` 换成 `\cite` 和 `unsrt`，按引用顺序编号。新增 `.latexmkrc`，一条命令就能编译并把产物放到 `build/`。
