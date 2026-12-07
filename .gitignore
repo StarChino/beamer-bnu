@@ -1,17 +1,24 @@
+# LaTeX 编译产物
 /build/
 *.aux
 *.bbl
+*.bcf
 *.blg
+*.dvi
 *.fdb_latexmk
 *.fls
+*.lof
 *.log
+*.lot
 *.nav
 *.out
+*.run.xml
 *.snm
-*.synctex.gz
+*.synctex*
 *.toc
 *.vrb
 *.xdv
-/main.pdf
-/showcase.pdf
-/examples/showcase.pdf
+
+# 忽略生成的 PDF，保留 figures/ 中作为插图使用的 PDF
+*.pdf
+!/figures/**/*.pdf
